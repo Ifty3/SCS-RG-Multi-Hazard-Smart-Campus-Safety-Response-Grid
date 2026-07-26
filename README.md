@@ -708,7 +708,7 @@ Response OK
 
 # 👨‍💻 Authors
 
-**Team:** *Your Team Name*
+**Team:** *Team_zero*
 
 **Event:** RoboFusion 1.0 Techathon
 
