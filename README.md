@@ -1,260 +1,148 @@
 # 🚨 SCS-RG: Multi-Hazard Smart Campus Safety & Response Grid
 
 > **RoboFusion 1.0 Techathon Project**
-> Intelligent Campus Hazard Monitoring, Risk Assessment & Emergency Response Platform
+> **Repository:** `SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid`
 
 ---
 
 # 📌 Project Information
 
-| Field            | Value                                                    |
-| ---------------- | -------------------------------------------------------- |
-| **Project Name** | SCS-RG (Smart Campus Safety & Response Grid)             |
-| **Team Name**    | *Your Team Name*                                         |
-| **Event**        | RoboFusion 1.0 Techathon                                 |
-| **Track**        | Track A (Physical Hardware) / Track B (Wokwi Simulation) |
-| **Technology**   | FastAPI + PostgreSQL + ESP32 + WebSocket                 |
-| **License**      | MIT                                                      |
+| Field             | Value                                                    |
+| ----------------- | -------------------------------------------------------- |
+| **Project Name**  | SCS-RG (Smart Campus Safety & Response Grid)             |
+| **Repository**    | SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid    |
+| **Team Name**     | *Team_zero*                                         |
+| **Event**         | RoboFusion 1.0 Techathon                                 |
+| **Track**         | Track A (Physical Hardware) / Track B (Wokwi Simulation) |
+| **Backend**       | FastAPI (Python 3.10+)                                   |
+| **Frontend**      | HTML5 + CSS3 + Vanilla JavaScript                        |
+| **Database**      | PostgreSQL 16                                            |
+| **Communication** | REST API + WebSocket                                     |
+| **Hardware**      | ESP32 + Flame + Gas + Water Level + PIR                  |
+| **License**       | MIT                                                      |
 
 ---
 
 # 📖 Overview
 
-Modern university campuses contain multiple specialized laboratories such as:
+**SCS-RG (Smart Campus Safety & Response Grid)** is an intelligent multi-hazard monitoring and emergency response platform designed for university campuses.
 
-* IoT Lab
-* Robotics Lab
-* Server Room
-* Data Science Lab
-* Software Engineering Lab
+The system continuously monitors multiple laboratories using ESP32 sensor nodes and provides a centralized live dashboard for security personnel.
 
-These laboratories are exposed to multiple hazards:
-
-* 🔥 Fire
-* ☠️ Gas Leakage
-* 🌊 Water Leakage / Flood
-* 👤 Human Occupancy
-
-Most campuses monitor these hazards independently, making it difficult for security teams to identify **which location requires immediate attention during simultaneous emergencies.**
+Instead of monitoring every laboratory independently, SCS-RG computes a unified **Risk Score (0–100)** for every zone, ranks emergencies based on severity, and enables faster emergency response.
 
 ---
 
-## SCS-RG solves this problem by
+# 🔥 Supported Hazards
 
-* Monitoring multiple campus zones simultaneously
-* Collecting sensor readings in real time
-* Computing an intelligent **Risk Score (0–100)**
-* Prioritizing dangerous zones automatically
-* Providing a live dashboard for campus security
-* Sending instant updates through WebSockets
-* Maintaining historical incident records
+* 🔥 Fire Detection
+* ☠️ Gas Leakage Detection
+* 🌊 Water Leakage / Flood Detection
+* 👤 Human Occupancy Detection
 
 ---
 
-# 🎯 Features
+# ✨ Features
 
-## Multi-Zone Monitoring
-
-Supports unlimited zones.
-
-Example:
-
-* IoT Lab
-* Robotics Lab
-* Server Room
-* Data Science Lab
-* Software Lab
-
----
-
-## Hazard Detection
-
-Each zone continuously monitors:
-
-* 🔥 Flame Sensor
-* ☠️ Gas Sensor
-* 🌊 Water Level Sensor
-* 👤 PIR Occupancy Sensor
-
----
-
-## Smart Risk Engine
-
-Risk score is calculated **only on the backend**.
-
-ESP32 never decides the emergency level.
-
-Benefits:
-
-* Secure
-* Reliable
-* Tamper resistant
-
----
-
-## Live Dashboard
-
-Real-time dashboard displays
-
-* Zone Status
-* Sensor Values
-* Risk Score
-* Current Priority
-* Incident History
-* Acknowledgement Status
-
-No manual page refresh required.
-
----
-
-## Priority Queue
-
-When multiple zones become critical simultaneously, the system automatically ranks them.
-
-Example
-
-| Priority | Zone         | Risk |
-| -------- | ------------ | ---- |
-| #1       | Server Room  | 94   |
-| #2       | IoT Lab      | 89   |
-| #3       | Robotics Lab | 73   |
-
----
-
-## Incident Management
-
-Security staff can
-
-* Acknowledge incidents
-* View history
-* Track response time
-* Review previous emergencies
-
----
-
-## Role-Based Access Control (RBAC)
-
-### Staff
-
-* View dashboard
-* View incidents
-* Acknowledge alerts
-
-### Admin
-
-Everything Staff can do plus
-
-* Override emergencies
-* Manage users
-* Manage zones
-
----
-
-# 🏗 System Architecture
-
-```text
-                    +----------------------+
-                    |    ESP32 Node 1      |
-                    |  IoT Laboratory      |
-                    +----------+-----------+
-                               |
-                    HTTP POST (/ingest)
-                               |
-+------------------------------v------------------------------+
-|                     FastAPI Backend                         |
-|-------------------------------------------------------------|
-| Authentication                                               |
-| Validation                                                   |
-| Risk Engine                                                  |
-| Database                                                     |
-| Incident Manager                                             |
-| WebSocket Server                                              |
-+-------------+-----------------------------+-----------------+
-              |                             |
-              |                             |
-      PostgreSQL Database            WebSocket Updates
-              |                             |
-              |                             |
-     +--------v---------+         +---------v---------+
-     | Incident Storage |         | Live Dashboard    |
-     +------------------+         +-------------------+
-```
+* ✅ Multi-Zone Monitoring
+* ✅ Live Sensor Data
+* ✅ Server-side Risk Score Calculation
+* ✅ FastAPI REST API
+* ✅ WebSocket Live Dashboard
+* ✅ PostgreSQL Database
+* ✅ Incident History
+* ✅ Priority Queue
+* ✅ Staff/Admin RBAC
+* ✅ Wokwi Simulation Support
 
 ---
 
 # 🛠 Technology Stack
 
-| Layer            | Technology                |
-| ---------------- | ------------------------- |
-| Backend          | FastAPI                   |
-| Language         | Python 3.10+              |
-| ORM              | SQLAlchemy Async          |
-| Database         | PostgreSQL 16             |
-| Driver           | asyncpg                   |
-| Frontend         | HTML + CSS + JavaScript   |
-| Communication    | REST API + WebSocket      |
-| Hardware         | ESP32                     |
-| Simulation       | Wokwi                     |
-| Tunneling        | Cloudflare Tunnel / ngrok |
-| Containerization | Docker                    |
+| Layer           | Technology                |
+| --------------- | ------------------------- |
+| Backend         | FastAPI                   |
+| Language        | Python 3.10+              |
+| ORM             | SQLAlchemy                |
+| Validation      | Pydantic                  |
+| Database        | PostgreSQL                |
+| Driver          | asyncpg                   |
+| Frontend        | HTML5                     |
+| Styling         | CSS3                      |
+| Client          | Vanilla JavaScript        |
+| Communication   | REST API + WebSocket      |
+| Hardware        | ESP32                     |
+| Simulation      | Wokwi                     |
+| Tunnel          | Cloudflare Tunnel         |
+| Version Control | Git & GitHub              |
 
 ---
 
 # 📂 Project Structure
 
 ```text
-scs-rg/
+SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid/
 
 │
-├── app/
-│   ├── __init__.py
-│   ├── main.py
-│   ├── database.py
-│   ├── models.py
-│   ├── schemas.py
+├── backend/
+│   │
+│   ├── __pycache__/
 │   ├── crud.py
-│   ├── risk_engine.py
-│   ├── websocket_manager.py
+│   ├── database.py
 │   ├── dependencies.py
-│   └── auth.py
+│   ├── main.py
+│   ├── models.py
+│   ├── requirements.txt
+│   ├── risk_engine.py
+│   ├── schemas.py
+│   ├── websocket_manager.py
+│   └── .env
 │
 ├── frontend/
-│   └── index.html
+│   │
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
 │
-├── requirements.txt
-├── .env
+├── simulation/
+│   │
+│   ├── diagram.json
+│   ├── sketch.ino
+│   └── libraries.txt
+│
 ├── README.md
-└── docker-compose.yml
+├── LICENSE
+└── .gitignore
 ```
 
 ---
 
-# ⚙ Prerequisites
+# ⚙️ Prerequisites
 
-Install the following software.
+Install the following software before running the project.
 
-* Git
 * Python 3.10+
+* Git
 * Docker Desktop
-* PostgreSQL (Docker)
 * VS Code
+* PostgreSQL (Docker)
 * Modern Browser
 
 ---
 
-# 🚀 Installation Guide
+# 🚀 Installation
 
-## 1. Clone Repository
+## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/scs-rg.git
+git clone https://github.com/<your-username>/SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid.git
 
-cd scs-rg
+cd SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid
 ```
 
 ---
 
-## 2. Create Virtual Environment
+## Create Virtual Environment
 
 ### Windows
 
@@ -274,34 +162,38 @@ source venv/bin/activate
 
 ---
 
-## 3. Install Dependencies
+## Install Dependencies
 
 ```bash
+cd backend
+
 pip install -r requirements.txt
-```
-
-Example requirements
-
-```text
-fastapi
-uvicorn[standard]
-sqlalchemy
-asyncpg
-pydantic
-python-dotenv
 ```
 
 ---
 
 # 🐳 PostgreSQL Setup
 
-Pull image
+## Pull PostgreSQL
 
 ```bash
 docker pull postgres:16-alpine
 ```
 
-Run container
+---
+
+## Run PostgreSQL
+
+```bash
+docker run -d ^
+-p 5432:5432 ^
+-e POSTGRES_PASSWORD=postgres ^
+-v postgres_data:/var/lib/postgresql/data ^
+--name postgres_db ^
+postgres:16-alpine
+```
+
+Linux/macOS
 
 ```bash
 docker run -d \
@@ -312,7 +204,9 @@ docker run -d \
 postgres:16-alpine
 ```
 
-Verify
+---
+
+## Verify
 
 ```bash
 docker ps
@@ -322,7 +216,7 @@ docker ps
 
 # 🔐 Environment Variables
 
-Create `.env`
+Create a `.env` file inside the **backend** folder.
 
 ```env
 DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/postgres
@@ -330,13 +224,21 @@ DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/postgres
 
 ---
 
-# ▶ Run Backend
+# ▶️ Run Backend
 
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+cd backend
+
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Swagger
+Backend will be available at
+
+```
+http://localhost:8000
+```
+
+Swagger Documentation
 
 ```
 http://localhost:8000/docs
@@ -346,13 +248,13 @@ http://localhost:8000/docs
 
 # 🌐 Run Frontend
 
-Navigate to
+Open the **frontend** folder.
 
-```text
+```
 frontend/
 ```
 
-Open
+Run
 
 ```
 index.html
@@ -360,13 +262,67 @@ index.html
 
 or
 
-Use **Live Server** in VS Code.
+Use **VS Code Live Server**.
+
+---
+
+# 👨‍💻 For Users Who Already Have Docker & PostgreSQL Installed
+
+If Docker Desktop and PostgreSQL are already configured on your computer, follow only these steps.
+
+### Step 1
+
+Clone the repository.
+
+```bash
+git clone https://github.com/<your-username>/SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid.git
+```
+
+### Step 2
+
+Install Python packages.
+
+```bash
+cd backend
+
+pip install -r requirements.txt
+```
+
+### Step 3
+
+Make sure PostgreSQL container is running.
+
+```bash
+docker ps
+```
+
+If stopped,
+
+```bash
+docker start postgres_db
+```
+
+### Step 4
+
+Run the backend.
+
+```bash
+uvicorn main:app --reload
+```
+
+### Step 5
+
+Open
+
+```
+frontend/index.html
+```
+
+Everything should now be working.
 
 ---
 
 # 📡 Wokwi Simulation
-
-## Step 1
 
 Run Cloudflare Tunnel
 
@@ -374,339 +330,127 @@ Run Cloudflare Tunnel
 cloudflared tunnel --url http://localhost:8000
 ```
 
-Example
-
-```
-https://abc.trycloudflare.com
-```
-
----
-
-## Step 2
-
-Update ESP32
+Update
 
 ```cpp
 const char* serverUrl =
-"https://abc.trycloudflare.com/api/v1/ingest";
+"https://your-url.trycloudflare.com/api/v1/ingest";
 ```
 
----
+Open the **simulation** folder in Wokwi.
 
-## Step 3
-
-Run Simulation
-
-Expected Serial Output
-
-```text
-WiFi Connected
-
-Sending sensor data...
-
-Response OK
-```
-
----
-
-# 🔌 Physical Hardware
-
-Supported Hardware
-
-* ESP32
-* Flame Sensor
-* MQ Gas Sensor
-* Water Level Sensor
-* PIR Sensor
-
-Each ESP32 represents one zone.
+Run the project.
 
 ---
 
 # 📡 REST API
 
-## POST
+| Method | Endpoint                             | Description            |
+| ------ | ------------------------------------ | ---------------------- |
+| POST   | `/api/v1/ingest`                     | Upload sensor readings |
+| GET    | `/api/v1/zones/status`               | Current zone status    |
+| GET    | `/api/v1/incidents`                  | Incident history       |
+| POST   | `/api/v1/incidents/{id}/acknowledge` | Acknowledge incident   |
+| POST   | `/api/v1/admin/override`             | Admin override         |
+| WS     | `/ws/dashboard`                      | Live Dashboard         |
+
+---
+
+# 🧠 Risk Formula
 
 ```
-/api/v1/ingest
-```
+Risk Score
 
-Uploads sensor readings.
+= 40 × Fire
 
-Headers
++ 25 × Gas
 
-```
-X-API-Key
-```
++ 20 × Water
 
-Example
-
-```json
-{
-  "zone_id":"iot_lab",
-  "fire":1,
-  "gas":450,
-  "water":0,
-  "pir":1
-}
-```
-
-Response
-
-```json
-{
-  "status":"ok",
-  "state":"CRITICAL",
-  "risk":83.5
-}
++ 15 × Occupancy
 ```
 
 ---
 
-## GET
+# 🚨 Risk Classification
 
-```
-/api/v1/zones/status
-```
-
-Returns all zones.
-
----
-
-## GET
-
-```
-/api/v1/incidents
-```
-
-Returns incident history.
+| Score    | Status   |
+| -------- | -------- |
+| 0 – 29   | SAFE     |
+| 30 – 64  | WARNING  |
+| 65 – 100 | CRITICAL |
 
 ---
 
-## POST
+# 🚑 Priority Rules
 
-```
-/api/v1/incidents/{id}/acknowledge
-```
-
-Acknowledges incident.
-
----
-
-## POST
-
-```
-/api/v1/admin/override
-```
-
-Manual admin override.
-
----
-
-## WebSocket
-
-```
-/ws/dashboard
-```
-
-Real-time updates.
-
----
-
-# 🗄 Database Design
-
-Main Tables
-
-```text
-users
-
-zones
-
-readings
-
-incidents
-
-acknowledgments
-```
-
-Relationships
-
-```
-zones
-   |
-   +------ readings
-
-zones
-   |
-   +------ incidents
-
-incidents
-      |
-      +------ acknowledgments
-
-users
-      |
-      +------ acknowledgments
-```
-
----
-
-# 🧠 Risk Engine
-
-The backend computes the risk score.
-
-```
-Risk =
-40 × Fire
-+
-25 × Gas
-+
-20 × Water
-+
-15 × Occupancy
-```
-
-Weights
-
-| Parameter | Weight |
-| --------- | ------ |
-| Fire      | 40     |
-| Gas       | 25     |
-| Water     | 20     |
-| Occupancy | 15     |
-
-Maximum Score
-
-```
-100
-```
-
----
-
-# 🚨 Classification
-
-| Risk   | State    |
-| ------ | -------- |
-| 0–29   | SAFE     |
-| 30–64  | WARNING  |
-| 65–100 | CRITICAL |
-
----
-
-# 🚑 Priority Algorithm
-
-When multiple critical zones exist
-
-Priority is determined by
+Priority is calculated using
 
 1. Highest Risk Score
-2. Occupied Zone (PIR)
-3. Earliest Critical Time
 
-Example
+2. Occupancy
 
-| Priority | Zone         | Risk |
-| -------- | ------------ | ---- |
-| 1        | Server Room  | 96   |
-| 2        | IoT Lab      | 90   |
-| 3        | Robotics Lab | 71   |
+3. Earliest Critical Timestamp
 
 ---
 
-# 📈 Dashboard Features
+# 📊 Dashboard
 
-* Live WebSocket updates
-* Risk score visualization
-* Incident notifications
-* Priority ranking
-* Historical events
-* Acknowledge button
-* Admin override
-* Online / Offline zone status
+The frontend dashboard provides
+
+* Live Zone Cards
+* Sensor Values
+* Risk Score
+* Zone State
+* Priority Queue
+* Incident History
+* WebSocket Status
+* Staff/Admin Controls
 
 ---
 
 # 🔒 Security
 
-* API Key authentication
+* API Key Authentication
 * Role-Based Access Control
-* Backend validation
-* Server-side risk computation
-* SQLAlchemy ORM protection
-* Async database transactions
-
----
-
-# 🧪 Testing
-
-## Backend
-
-Visit
-
-```
-http://localhost:8000/docs
-```
-
-Test every endpoint.
-
----
-
-## Frontend
-
-Verify
-
-```
-🟢 Live
-```
-
-appears.
-
----
-
-## ESP32
-
-Expected
-
-```
-WiFi Connected
-
-Sending data...
-
-Response OK
-```
+* Server-side Validation
+* SQLAlchemy ORM Protection
+* Async Database Transactions
+* Backend Risk Calculation
 
 ---
 
 # 🛠 Troubleshooting
 
-| Problem                | Solution                             |
-| ---------------------- | ------------------------------------ |
-| asyncpg missing        | `pip install asyncpg`                |
-| Docker port busy       | Stop existing PostgreSQL container   |
-| Dashboard disconnected | Ensure backend is running            |
-| HTTP Error -1          | Restart Cloudflare Tunnel            |
-| Validation error       | Map sensor values to expected ranges |
-| Database missing       | Recreate tables or run migrations    |
-| Wokwi WiFi issue       | Use `Wokwi-GUEST` SSID               |
+| Problem                | Solution                   |
+| ---------------------- | -------------------------- |
+| asyncpg missing        | `pip install asyncpg`      |
+| PostgreSQL not running | `docker start postgres_db` |
+| Dashboard disconnected | Start backend              |
+| HTTP Error -1          | Restart Cloudflare Tunnel  |
+| Database error         | Verify DATABASE_URL        |
+| Wokwi WiFi error       | Use **Wokwi-GUEST**        |
 
 ---
 
-# 📌 Future Improvements
+# 🚀 Future Improvements
 
+* AI Hazard Prediction
 * SMS Alerts
 * Email Notifications
 * Telegram Bot
-* AI Fire Prediction
-* Thermal Camera Integration
-* MQTT Support
-* Edge AI
 * Mobile Application
-* GIS Campus Map
-* Emergency Route Planning
+* MQTT Support
+* Thermal Camera
+* GIS Campus Mapping
 
 ---
 
 # 👨‍💻 Authors
+
+**Project:** SCS-RG (Smart Campus Safety & Response Grid)
+
+**Repository:** SCS-RG-Multi-Hazard-Smart-Campus-Safety-Response-Grid
 
 **Team:** *Team_zero*
 
@@ -716,12 +460,14 @@ Response OK
 
 ---
 
-# ⭐ If you like this project
+# 📄 License
 
-Give this repository a ⭐ on GitHub and support future development.
+This project is licensed under the MIT License.
 
 ---
 
-## 📄 License
+# ⭐ Support
 
-This project is released under the **MIT License**.
+If you found this project useful, consider giving it a ⭐ on GitHub.
+
+Good luck at **RoboFusion 1.0 Techathon** 🚀
