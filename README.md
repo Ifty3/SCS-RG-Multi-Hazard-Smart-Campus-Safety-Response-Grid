@@ -324,18 +324,196 @@ Everything should now be working.
 
 # 📡 Wokwi Simulation
 
-Run Cloudflare Tunnel
+---
+
+# 🌐 Cloudflare Tunnel Setup (Required for Wokwi)
+
+Since **Wokwi cannot access your local FastAPI server (`localhost`)**, you must expose your backend to the internet using **Cloudflare Tunnel**.
+
+Follow the steps below carefully.
+
+---
+
+## Step 1: Download Cloudflared
+
+Download **cloudflared** from the official GitHub Releases page.
+
+**Official Download:**
+
+https://github.com/cloudflare/cloudflared/releases
+
+Download the appropriate version for your operating system.
+
+* Windows → `cloudflared-windows-amd64.exe`
+* Linux → Linux Binary
+* macOS → macOS Binary
+
+After downloading, rename the executable to **cloudflared.exe** (optional) and place it in a folder of your choice.
+
+Example:
+
+```text
+D:\cloudflared\
+    cloudflared.exe
+```
+
+---
+
+## Step 2: Start the Backend
+
+Before creating the tunnel, make sure the FastAPI backend is already running.
+
+```bash
+cd backend
+
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Verify that the backend is running successfully by opening:
+
+```text
+http://localhost:8000/docs
+```
+
+If the Swagger page opens successfully, your backend is ready.
+
+---
+
+## Step 3: Open Command Prompt
+
+Open **Command Prompt** (or PowerShell).
+
+Navigate to the folder where **cloudflared.exe** is located.
+
+Example:
+
+```bash
+cd D:\cloudflared
+```
+
+---
+
+## Step 4: Start Cloudflare Tunnel
+
+Run the following command.
 
 ```bash
 cloudflared tunnel --url http://localhost:8000
 ```
 
-Update
+If you didn't rename the executable, you can also run:
+
+```bash
+cloudflared.exe tunnel --url http://localhost:8000
+```
+
+Wait a few seconds.
+
+---
+
+## Step 5: Copy the Generated Public URL
+
+Cloudflare will generate a public URL similar to:
+
+```text
+https://random-name.trycloudflare.com
+```
+
+Copy this URL.
+
+---
+
+## Step 6: Update ESP32 / Wokwi Code
+
+Open your ESP32 or Wokwi sketch.
+
+Replace the `serverUrl` with the generated Cloudflare URL.
+
+Example:
 
 ```cpp
-const char* serverUrl =
-"https://your-url.trycloudflare.com/api/v1/ingest";
+const char* serverUrl = "https://random-name.trycloudflare.com/api/v1/ingest";
 ```
+
+Replace **random-name** with your own generated URL.
+
+Save the sketch and run the simulation.
+
+---
+
+## ⚠️ Important Tips
+
+| Topic                   | Details                                                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Keep CMD Open**       | Do **not** close the Command Prompt or PowerShell where `cloudflared` is running. Closing the terminal will immediately stop the tunnel and the URL will no longer work. |
+| **Start Backend First** | Always start the FastAPI backend (`uvicorn`) before running Cloudflare Tunnel.                                                                                           |
+| **New URL Every Time**  | Every time you start Cloudflare Tunnel, a new `trycloudflare.com` URL is generated. Update the `serverUrl` in your ESP32/Wokwi code each time.                           |
+| **HTTPS Recommended**   | Always use the generated **HTTPS** URL in your ESP32/Wokwi project.                                                                                                      |
+| **Free Service**        | `trycloudflare.com` is completely free and does not require a Cloudflare account.                                                                                        |
+| **Check Backend**       | Before starting Wokwi, make sure `http://localhost:8000/docs` opens successfully in your browser.                                                                        |
+| **Wi-Fi (Wokwi)**       | Use **Wokwi-GUEST** as the Wi-Fi SSID in your ESP32 code.                                                                                                                |
+| **Firewall Issues**     | If Cloudflare cannot connect, ensure Windows Firewall or antivirus is not blocking `cloudflared.exe`.                                                                    |
+
+---
+
+## 🚀 Complete Workflow
+
+```text
+1. Start PostgreSQL (Docker)
+
+          │
+          ▼
+
+2. Start FastAPI Backend
+
+uvicorn main:app --reload
+
+          │
+          ▼
+
+3. Open Command Prompt
+
+          │
+          ▼
+
+4. Navigate to Cloudflared Folder
+
+cd D:\cloudflared
+
+          │
+          ▼
+
+5. Start Cloudflare Tunnel
+
+cloudflared tunnel --url http://localhost:8000
+
+          │
+          ▼
+
+6. Copy Generated URL
+
+https://random-name.trycloudflare.com
+
+          │
+          ▼
+
+7. Update ESP32 / Wokwi Code
+
+const char* serverUrl =
+"https://random-name.trycloudflare.com/api/v1/ingest";
+
+          │
+          ▼
+
+8. Run Wokwi Simulation
+
+          │
+          ▼
+
+9. View Live Data on the Dashboard
+```
+
+This setup allows the ESP32 (Wokwi or Physical Hardware) to communicate with your local FastAPI backend securely through the Cloudflare Tunnel.
 
 Open the **simulation** folder in Wokwi.
 
