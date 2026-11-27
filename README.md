@@ -648,4 +648,4 @@ This project is licensed under the MIT License.
 
 If you found this project useful, consider giving it a ⭐ on GitHub.
 
-Good luck at **RoboFusion 1.0 Techathon** 🚀
+**RoboFusion 1.0 Techathon** 🚀
